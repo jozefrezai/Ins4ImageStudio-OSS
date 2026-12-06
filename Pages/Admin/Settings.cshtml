@@ -1,0 +1,62 @@
+@page
+@model Ins4ImageStudio.Pages.Admin.SettingsModel
+@{ ViewData["Title"] = "مدیریت تنظیمات سراسری"; }
+<section class="account-card">
+    <h1>تنظیمات سراسری AI و سهمیه‌ها</h1>
+    <p>این تنظیمات برای همه کاربران مشترک است. کلیدها فقط روی سرور رمزگذاری می‌شوند و مقدارشان دوباره نمایش داده نمی‌شود.</p>
+    @if (Model.Status is not null) { <p role="status">@Model.Status</p> }
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <form method="post">
+        <details class="settings-disclosure" open><summary>تنظیمات پرامپت</summary>
+        <label asp-for="Input.PromptProvider">ارائه‌دهنده پرامپت</label><input asp-for="Input.PromptProvider" />
+        <label asp-for="Input.PromptModel">مدل پرامپت</label><input asp-for="Input.PromptModel" />
+        <label asp-for="Input.PromptBaseUrl">Base URL پرامپت</label><input asp-for="Input.PromptBaseUrl" />
+        <label asp-for="Input.PromptApiKey">کلید جدید پرامپت</label><input asp-for="Input.PromptApiKey" type="password" autocomplete="new-password" />
+        <p>Prompt API key: @(Model.HasPromptKey ? "Configured; value hidden" : "Not configured")</p>
+        <label><input asp-for="Input.ClearPromptApiKey" /> حذف کلید پرامپت</label>
+        </details><details class="settings-disclosure"><summary>تنظیمات تصویر</summary>
+        <label asp-for="Input.ImageProvider">ارائه‌دهنده تصویر</label><input asp-for="Input.ImageProvider" />
+        <label asp-for="Input.ImageModel">مدل تصویر</label><input asp-for="Input.ImageModel" />
+        <label asp-for="Input.ImageBaseUrl">Base URL تصویر</label><input asp-for="Input.ImageBaseUrl" />
+        <label asp-for="Input.ImageApiKey">کلید جدید تصویر</label><input asp-for="Input.ImageApiKey" type="password" autocomplete="new-password" />
+        <p>Image API key: @(Model.HasImageKey ? "Configured; value hidden" : "Not configured")</p>
+        <label><input asp-for="Input.ClearImageApiKey" /> حذف کلید تصویر</label>
+        </details><details class="settings-disclosure"><summary>تنظیمات ویدیو</summary>
+        <label asp-for="Input.VideoProvider">ارائه‌دهنده ویدیو</label><input asp-for="Input.VideoProvider" />
+        <label asp-for="Input.VideoModel">مدل ویدیو</label><input asp-for="Input.VideoModel" />
+        <label asp-for="Input.VideoBaseUrl">Base URL ویدیو</label><input asp-for="Input.VideoBaseUrl" />
+        <label asp-for="Input.VideoApiKey">کلید جدید ویدیو</label><input asp-for="Input.VideoApiKey" type="password" autocomplete="new-password" />
+        <p>Video API key: @(Model.HasVideoKey ? "Configured; value hidden" : "Not configured")</p>
+        <label><input asp-for="Input.ClearVideoApiKey" /> حذف کلید ویدیو</label>
+        </details><details class="settings-disclosure"><summary>کلیدهای مشترک ارائه‌دهندگان</summary>
+        <label asp-for="Input.CloudflareAccountId">Cloudflare Account ID</label><input asp-for="Input.CloudflareAccountId" />
+        <label asp-for="Input.CloudflareApiToken">Cloudflare API Token جدید</label><input asp-for="Input.CloudflareApiToken" type="password" autocomplete="new-password" />
+        <p>Cloudflare token: @(Model.HasCloudflareToken ? "Configured; value hidden" : "Not configured")</p>
+        <label><input asp-for="Input.ClearCloudflareToken" /> حذف Cloudflare Token</label>
+        <label asp-for="Input.OpenAiApiKey">OpenAI API Key جدید</label><input asp-for="Input.OpenAiApiKey" type="password" autocomplete="new-password" />
+        <p>OpenAI key: @(Model.HasOpenAiKey ? "Configured; value hidden" : "Not configured")</p>
+        <label><input asp-for="Input.ClearOpenAiKey" /> حذف OpenAI Key</label>
+        <label asp-for="Input.GoogleApiKey">Google API Key جدید</label><input asp-for="Input.GoogleApiKey" type="password" autocomplete="new-password" />
+        <p>Google key: @(Model.HasGoogleKey ? "Configured; value hidden" : "Not configured")</p>
+        <label><input asp-for="Input.ClearGoogleKey" /> حذف Google Key</label>
+        </details><details class="settings-disclosure"><summary>اتصال شبکه‌های اجتماعی</summary>
+        <label asp-for="Input.BufferOAuthClientId">Buffer OAuth Client ID</label><input asp-for="Input.BufferOAuthClientId" />
+        <p>Buffer Client Secret: @(Model.HasBufferOAuthSecret ? "ذخیره شده؛ مقدار پنهان است" : "ذخیره نشده")</p>
+        <label asp-for="Input.BufferOAuthClientSecret">Buffer OAuth Client Secret جدید</label><input asp-for="Input.BufferOAuthClientSecret" type="password" autocomplete="new-password" />
+        <label><input asp-for="Input.ClearBufferOAuthSecret" /> حذف Buffer OAuth Client Secret</label>
+        <label asp-for="Input.MetaOAuthAppId">Meta App ID</label><input asp-for="Input.MetaOAuthAppId" />
+        <p>Meta App Secret: @(Model.HasMetaOAuthSecret ? "ذخیره شده؛ مقدار پنهان است" : "ذخیره نشده")</p>
+        <label asp-for="Input.MetaOAuthAppSecret">Meta App Secret جدید</label><input asp-for="Input.MetaOAuthAppSecret" type="password" autocomplete="new-password" />
+        <label><input asp-for="Input.ClearMetaOAuthSecret" /> حذف Meta App Secret</label>
+        </details><details class="settings-disclosure"><summary>انتشار و سهمیه</summary>
+        <label asp-for="Input.InstagramPublicBaseUrl">نشانی عمومی HTTPS برای رسانه و OAuth</label><input asp-for="Input.InstagramPublicBaseUrl" />
+        <label asp-for="Input.DailyPromptLimitPerUser">پرامپت روزانه برای هر کاربر</label><input asp-for="Input.DailyPromptLimitPerUser" type="number" />
+        <label asp-for="Input.DailyImageLimitPerUser">تصویر روزانه برای هر کاربر</label><input asp-for="Input.DailyImageLimitPerUser" type="number" />
+        <label asp-for="Input.DailyVideoLimitPerUser">ویدیو روزانه برای هر کاربر</label><input asp-for="Input.DailyVideoLimitPerUser" type="number" />
+        <label asp-for="Input.DailyCaptionLimitPerUser">کپشن روزانه برای هر کاربر</label><input asp-for="Input.DailyCaptionLimitPerUser" type="number" />
+        <label asp-for="Input.MaxConcurrentOperationsPerUser">عملیات هم‌زمان هر کاربر</label><input asp-for="Input.MaxConcurrentOperationsPerUser" type="number" />
+        <label asp-for="Input.MaxConcurrentOperationsGlobal">عملیات هم‌زمان کل سایت</label><input asp-for="Input.MaxConcurrentOperationsGlobal" type="number" />
+        </details>
+        <button class="primary-button" type="submit">ذخیره تنظیمات</button>
+    </form>
+</section>

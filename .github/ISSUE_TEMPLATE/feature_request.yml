@@ -1,0 +1,13 @@
+name: Feature request
+description: Propose a focused, user-centred improvement
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: Problem and users affected }
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes: { label: Proposed solution and alternatives }
+    validations: { required: true }

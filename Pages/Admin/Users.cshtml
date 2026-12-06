@@ -1,0 +1,20 @@
+@page
+@model Ins4ImageStudio.Pages.Admin.UsersModel
+@{ ViewData["Title"] = "مدیریت کاربران"; }
+<section class="account-card">
+    <h1>مدیریت کاربران</h1>
+    @if (Model.Status is not null) { <p role="status">@Model.Status</p> }
+    <table class="table">
+        <thead><tr><th>نام کاربری</th><th>نام نمایشی</th><th>ایمیل</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <tbody>
+        @foreach (var account in Model.Accounts)
+        {
+            <tr>
+                <td>@account.UserName</td><td>@account.DisplayName</td><td>@account.Email</td>
+                <td>@(account.IsAdmin ? "Admin" : "User")</td><td>@(account.IsActive ? "فعال" : "غیرفعال")</td>
+                <td><form method="post" asp-page-handler="Toggle"><input type="hidden" name="id" value="@account.Id" /><button class="btn btn-outline-secondary" type="submit">@(account.IsActive ? "غیرفعال‌کردن" : "فعال‌کردن")</button></form></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

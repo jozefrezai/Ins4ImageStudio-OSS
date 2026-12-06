@@ -1,0 +1,99 @@
+@page
+@model Ins4ImageStudio.Pages.SettingsModel
+@{ ViewData["Title"] = "تنظیمات من"; }
+<section class="settings-page account-card">
+    <h1>تنظیمات من</h1>
+    <p>مشخصات حساب، تنظیمات مؤثر و اتصال‌های شخصی خود را اینجا ببینید.</p>
+    @if (Model.Status is not null) { <p role="status">@Model.Status</p> }
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <section class="settings-card personal-settings-summary" aria-labelledby="account-summary-title">
+        <h2 id="account-summary-title">حساب من</h2>
+        <dl class="settings-summary-list">
+            <div><dt>نام نمایشی</dt><dd>@Model.DisplayName</dd></div>
+            <div><dt>نام کاربری</dt><dd>@Model.UserName</dd></div>
+            <div><dt>ایمیل</dt><dd>@(string.IsNullOrWhiteSpace(Model.Email) ? "ثبت نشده" : Model.Email)</dd></div>
+        </dl>
+        <a class="secondary-button" asp-page="/Account/Profile">ویرایش حساب و رمز عبور</a>
+    </section>
+    <details class="settings-disclosure">
+        <summary>مدل‌ها و سهمیه‌های فعال</summary>
+        <p>این تنظیمات در حال حاضر برای همهٔ کاربران مشترک‌اند و مدیر آن‌ها را تعیین می‌کند. کلیدهای محرمانه نمایش داده نمی‌شوند.</p>
+        <dl class="settings-summary-list">
+            <div><dt>پرامپت</dt><dd dir="auto">@Model.PromptProvider · @Model.PromptModel</dd></div>
+            <div><dt>تصویر</dt><dd dir="auto">@Model.ImageProvider · @Model.ImageModel</dd></div>
+            <div><dt>ویدیو</dt><dd dir="auto">@Model.VideoProvider · @Model.VideoModel</dd></div>
+            <div><dt>سقف روزانهٔ پرامپت</dt><dd>@Model.DailyPromptLimit</dd></div>
+            <div><dt>سقف روزانهٔ تصویر</dt><dd>@Model.DailyImageLimit</dd></div>
+            <div><dt>سقف روزانهٔ ویدیو</dt><dd>@Model.DailyVideoLimit</dd></div>
+            <div><dt>سقف روزانهٔ کپشن</dt><dd>@Model.DailyCaptionLimit</dd></div>
+            <div><dt>عملیات هم‌زمان برای حساب من</dt><dd>@Model.ConcurrentLimit</dd></div>
+        </dl>
+    </details>
+    <details class="settings-disclosure" open>
+    <summary>حساب‌های انتشار و مقصد پیش‌فرض</summary>
+    <p>هر اتصال و توکن فقط به حساب کاربری شما تعلق دارد.</p>
+    <section class="settings-card">
+        <h2>Meta / Instagram</h2>
+        @if (!Model.MetaOAuthConfigured)
+        {
+            <p>اتصال OAuth مدیر هنوز پیکربندی نشده است. شناسه و secret اپ Meta باید در متغیرهای محیطی سرور باشد.</p>
+        }
+        @if (Model.Connections.FirstOrDefault(x => x.Provider == "Meta") is { } meta)
+        {
+            <p>وضعیت: <strong>@ConnectionStatus(meta.Status)</strong></p>
+            <p>حساب: @(meta.AccountName ?? meta.ExternalAccountId ?? "—")</p>
+            @if (meta.ExpiresAtUtc is { } metaExpiry) { <p>انقضای توکن: @metaExpiry.ToUniversalTime().ToString("u")</p> }
+            <form method="post" asp-page-handler="DisconnectMeta"><button class="secondary-button" type="submit">قطع اتصال Meta</button></form>
+        }
+        @if (Model.MetaOAuthConfigured)
+        {
+            <form method="post" action="/api/social/meta/connect">@Html.AntiForgeryToken()<button class="primary-button" type="submit">اتصال امن با Instagram</button></form>
+        }
+        <p>ورود رمز عبور Instagram درخواست یا ذخیره نمی‌شود. Meta ممکن است تأیید اپ و مجوز انتشار را لازم بداند.</p>
+    </section>
+
+    <section class="settings-card">
+        <h2>Buffer</h2>
+        @if (!Model.BufferOAuthConfigured)
+        {
+            <p>اتصال OAuth مدیر هنوز پیکربندی نشده است. Buffer Client ID را در تنظیمات مدیر وارد کنید؛ Client Secret برای اپ‌های confidential اختیاری است.</p>
+        }
+        @if (Model.Connections.FirstOrDefault(x => x.Provider == "Buffer") is { } buffer)
+        {
+            <div id="buffer-connection" data-organization-id="@buffer.OrganizationId" data-channel-id="@buffer.ChannelId" data-channel-name="@buffer.ChannelName"></div>
+            <p>وضعیت: <strong>@ConnectionStatus(buffer.Status)</strong></p>
+            <p>سازمان: @(buffer.OrganizationId ?? "انتخاب نشده") · کانال: @(buffer.ChannelName ?? "انتخاب نشده")</p>
+            @if (buffer.ExpiresAtUtc is { } bufferExpiry) { <p>انقضای توکن: @bufferExpiry.ToUniversalTime().ToString("u")</p> }
+            <button id="buffer-test" class="secondary-button" type="button">دریافت سازمان‌ها</button>
+            <div class="metadata-field"><label for="buffer-organization">سازمان</label><select id="buffer-organization"></select></div>
+            <div class="metadata-field"><label for="buffer-channel">کانال Instagram</label><select id="buffer-channel"></select></div>
+            <button id="buffer-save-selection" class="secondary-button" type="button">ذخیرهٔ سازمان و کانال</button>
+            <p id="buffer-status" role="status"></p>
+            <form method="post" asp-page-handler="DisconnectBuffer"><button class="secondary-button" type="submit">قطع اتصال Buffer</button></form>
+        }
+        @if (Model.BufferOAuthConfigured)
+        {
+            <form method="post" action="/api/social/buffer/connect">@Html.AntiForgeryToken()<button class="primary-button" type="submit">اتصال امن با Buffer</button></form>
+        }
+        @if (!Model.PublicHttpsConfigured) { <p class="text-warning">مدیر هنوز نشانی عمومی HTTPS را تنظیم نکرده است؛ ارسال از Buffer تا تنظیم آن فعال نیست.</p> }
+    </section>
+
+    <section class="settings-card">
+        <h2>مقصد پیش‌فرض</h2>
+        <form method="post" asp-page-handler="Select">
+            <label asp-for="Input.Provider">ارائه‌دهنده</label>
+            <select asp-for="Input.Provider"><option value="Meta">Meta / Instagram</option><option value="Buffer">Buffer</option></select>
+            <button class="primary-button" type="submit">ذخیرهٔ مقصد پیش‌فرض</button>
+        </form>
+    </section>
+    </details>
+</section>
+@functions {
+    private static string ConnectionStatus(string value) => value switch
+    {
+        "Connected" => "متصل",
+        "ReauthenticationRequired" => "نیازمند اتصال مجدد",
+        _ => "قطع‌شده"
+    };
+}
+<script src="~/js/buffer-settings.js" asp-append-version="true"></script>

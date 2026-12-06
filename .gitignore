@@ -1,0 +1,14 @@
+bin/
+obj/
+wwwroot/generated-images/
+wwwroot/generated-videos/
+wwwroot/mannequins/
+wwwroot/instagram-publish/
+database/content-snapshot/
+*.user
+*.suo
+appsettings.Local.json
+.app-data/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,32 @@
+@page
+@model Ins4ImageStudio.Pages.Account.RegisterModel
+@{ ViewData["Title"] = "ثبت‌نام"; }
+<div class="auth-page">
+    <section class="account-card auth-card auth-card-register">
+        <div class="auth-brand-mark" aria-hidden="true">sh</div>
+        <span class="auth-eyebrow">پیوستن به استودیو</span>
+        <h1>ساخت حساب کاربری</h1>
+        <p class="auth-intro">حساب شما رسانه‌ها و تنظیمات شخصی‌تان را جداگانه نگه می‌دارد.</p>
+        <form method="post" class="auth-form">
+            <div asp-validation-summary="ModelOnly" class="auth-validation-summary" role="alert"></div>
+            @if (Model.Error is not null) { <p class="auth-alert" role="alert">@Model.Error</p> }
+            <label asp-for="Input.DisplayName">نام نمایشی</label>
+            <input asp-for="Input.DisplayName" autocomplete="name" placeholder="نامی که نمایش داده می‌شود" />
+            <span asp-validation-for="Input.DisplayName" class="auth-field-error"></span>
+            <label asp-for="Input.UserName">نام کاربری</label>
+            <input asp-for="Input.UserName" autocomplete="username" placeholder="حداقل ۳ نویسه؛ حروف لاتین و عدد" dir="ltr" />
+            <span asp-validation-for="Input.UserName" class="auth-field-error"></span>
+            <label asp-for="Input.Email">ایمیل</label>
+            <input asp-for="Input.Email" autocomplete="email" placeholder="name@example.com" dir="ltr" />
+            <span asp-validation-for="Input.Email" class="auth-field-error"></span>
+            <label asp-for="Input.Password">رمز عبور</label>
+            <input asp-for="Input.Password" autocomplete="new-password" placeholder="حداقل ۱۲ نویسه" />
+            <span asp-validation-for="Input.Password" class="auth-field-error"></span>
+            <label asp-for="Input.ConfirmPassword">تکرار رمز عبور</label>
+            <input asp-for="Input.ConfirmPassword" autocomplete="new-password" placeholder="رمز عبور را دوباره وارد کنید" />
+            <span asp-validation-for="Input.ConfirmPassword" class="auth-field-error"></span>
+            <button class="primary-button auth-submit" type="submit">ساخت حساب</button>
+        </form>
+        <p class="auth-bottom-link">قبلاً حساب ساخته‌اید؟ <a asp-page="/Account/Login">وارد شوید</a></p>
+    </section>
+</div>

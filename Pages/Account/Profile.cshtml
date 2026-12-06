@@ -1,0 +1,32 @@
+@page
+@model Ins4ImageStudio.Pages.Account.ProfileModel
+@{ ViewData["Title"] = "حساب کاربری"; }
+<div class="auth-page auth-page-profile">
+    <section class="account-card auth-card auth-card-profile">
+        <span class="auth-eyebrow">تنظیمات شخصی</span>
+        <h1>حساب کاربری</h1>
+        @if (Model.Status is not null) { <p class="auth-alert" role="status">@Model.Status</p> }
+        <div asp-validation-summary="ModelOnly" class="auth-validation-summary" role="alert"></div>
+        <form method="post" asp-page-handler="Profile" class="auth-form">
+            <h2>مشخصات</h2>
+            <label asp-for="Profile.DisplayName">نام نمایشی</label>
+            <input asp-for="Profile.DisplayName" autocomplete="name" />
+            <span asp-validation-for="Profile.DisplayName" class="auth-field-error"></span>
+            <label asp-for="Profile.Email">ایمیل</label>
+            <input asp-for="Profile.Email" autocomplete="email" dir="ltr" />
+            <span asp-validation-for="Profile.Email" class="auth-field-error"></span>
+            <button class="primary-button auth-submit" type="submit">ذخیره مشخصات</button>
+        </form>
+        <form method="post" asp-page-handler="Password" class="auth-form auth-password-form">
+            <h2>تغییر رمز عبور</h2>
+            <label asp-for="Password.CurrentPassword">رمز فعلی</label>
+            <input asp-for="Password.CurrentPassword" autocomplete="current-password" />
+            <label asp-for="Password.NewPassword">رمز جدید</label>
+            <input asp-for="Password.NewPassword" autocomplete="new-password" />
+            <span asp-validation-for="Password.NewPassword" class="auth-field-error"></span>
+            <label asp-for="Password.ConfirmPassword">تکرار رمز جدید</label>
+            <input asp-for="Password.ConfirmPassword" autocomplete="new-password" />
+            <button class="primary-button auth-submit" type="submit">تغییر رمز</button>
+        </form>
+    </section>
+</div>

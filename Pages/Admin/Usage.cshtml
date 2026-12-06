@@ -1,0 +1,11 @@
+@page
+@model Ins4ImageStudio.Pages.Admin.UsageModel
+@{ ViewData["Title"] = "مصرف کاربران"; }
+<section class="account-card">
+    <h1>مصرف ثبت‌شده کاربران</h1>
+    <p>مجموع واحدهای تکمیل‌شده در ۳۰ روز اخیر؛ درخواست‌های ناموفق و رزروهای منقضی‌شده در این فهرست شمرده نمی‌شوند.</p>
+    <table class="table">
+        <thead><tr><th>User ID</th><th>نوع عملیات</th><th>تعداد واحد</th><th>آخرین مصرف UTC</th></tr></thead>
+        <tbody>@foreach (var row in Model.Rows) { <tr><td>@row.UserId</td><td>@row.Operation</td><td>@row.UnitsLast30Days</td><td>@row.LastUsedUtc</td></tr> }</tbody>
+    </table>
+</section>

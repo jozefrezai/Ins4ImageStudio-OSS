@@ -1,0 +1,574 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "استودیو تصویر و فیلم";
+}
+
+<div class="studio-shell">
+    <div id="wizard-screen">
+    <section class="hero-panel">
+        <div class="hero-copy">
+            <span class="eyebrow">ساخت تصویر و فیلم با هوش مصنوعی</span>
+            <h1>یک توضیح، مجموعهٔ کامل عکس محصول</h1>
+            <p>پرامپت‌های حرفه‌ای را بازبینی کن و بعد مجموعهٔ تصاویر محصولت را بساز.</p>
+        </div>
+        <div class="hero-mark" aria-hidden="true">✦</div>
+    </section>
+
+    <nav id="studio-wizard-nav" class="studio-wizard-nav" aria-label="مراحل آماده‌سازی پست اینستاگرام">
+        <ol>
+            <li><button type="button" data-wizard-target="1" aria-current="step"><span>۱</span><strong>توضیح محصول</strong></button></li>
+            <li><button type="button" data-wizard-target="2" disabled><span>۲</span><strong data-ready-label="بازبینی پرامپت">بازبینی پرامپت · ابتدا گام ۱ را کامل کن</strong></button></li>
+            <li><button type="button" data-wizard-target="3" disabled><span>۳</span><strong data-ready-label="ساخت تصاویر">ساخت تصاویر · ابتدا گام ۲ را کامل کن</strong></button></li>
+            <li><button type="button" data-wizard-target="4" disabled><span>۴</span><strong data-ready-label="ساخت فیلم">ساخت فیلم · ابتدا گام ۳ را کامل کن</strong></button></li>
+            <li><button type="button" data-wizard-target="5" disabled><span>۵</span><strong data-ready-label="پیش‌نمایش پست">پیش‌نمایش پست · ابتدا گام ۴ را کامل کن</strong></button></li>
+            <li><button type="button" data-wizard-target="6" disabled><span>۶</span><strong data-ready-label="وضعیت ارسال">وضعیت ارسال · ابتدا گام ۵ را کامل کن</strong></button></li>
+        </ol>
+        <div class="wizard-progress-track"><span id="wizard-progress-fill"></span></div>
+    </nav>
+
+    <div id="studio-wizard-panels" class="studio-wizard-panels">
+        <section class="wizard-panel is-active" data-wizard-panel="1" aria-label="گام اول: توضیح محصول"></section>
+        <section class="wizard-panel" data-wizard-panel="2" aria-label="گام دوم: بازبینی پرامپت‌ها" hidden></section>
+        <section class="wizard-panel wizard-generation-panel" data-wizard-panel="3" aria-label="گام سوم: ساخت تصویر" hidden>
+            <div class="wizard-stage-heading">
+                <span class="eyebrow">گام سوم · تولید تصویر</span>
+                <h2>ساخت تصاویر ترکیبی و مستقل</h2>
+                <p>چهار عکس، محصول اصلی و همهٔ انتخاب‌های فول‌استایل را با هم نشان می‌دهند؛ سپس برای محصول اصلی و هر مورد انتخابی دو عکس مستقل ساخته می‌شود.</p>
+            </div>
+            <div id="image-product-metadata" class="metadata-row">
+                <div class="metadata-field">
+                    <label for="image-name">نام پوشه محصول</label>
+                    <input id="image-name" name="name" type="text" maxlength="120" list="product-folder-options" placeholder="انتخاب پوشه قبلی یا نوشتن نام جدید" />
+                </div>
+                <div class="metadata-field">
+                    <label for="image-category">دسته‌بندی</label>
+                    <input id="image-category" name="category" type="text" maxlength="80" list="category-folder-options" value="تصاویر هوش مصنوعی" placeholder="انتخاب دسته یا نوشتن دسته جدید" />
+                </div>
+            </div>
+            <p id="existing-image-media-note" class="existing-media-note" hidden>ساخت تصویر تازه رد شد؛ در پیش‌نمایش پست از تصاویر ذخیره‌شده انتخاب کن.</p>
+        </section>
+        <section class="wizard-panel wizard-video-panel" data-wizard-panel="4" aria-label="گام چهارم: ساخت فیلم" hidden>
+            <div class="wizard-stage-heading">
+                <span class="eyebrow">گام چهارم · تولید ویدئو</span>
+                <h2>ساخت فیلم یا ادامه با فیلم‌های ذخیره‌شده</h2>
+                <p>اگر فیلم تازه نمی‌خواهی، گزینهٔ استفاده از فیلم‌های قبلی را بزن تا درخواستی به مدل ارسال نشود.</p>
+            </div>
+        </section>
+        <section class="wizard-panel" data-wizard-panel="5" aria-label="گام پنجم: پیش‌نمایش و انتشار" hidden></section>
+        <section class="wizard-panel wizard-result-panel" data-wizard-panel="6" aria-label="گام ششم: نتیجهٔ ارسال" hidden>
+            <div class="wizard-result-icon" id="wizard-result-icon" aria-hidden="true">…</div>
+            <span class="eyebrow">نتیجهٔ عملیات انتشار</span>
+            <h2 id="wizard-result-title">هنوز ارسالی انجام نشده است</h2>
+            <p id="wizard-result-message" role="status" aria-live="polite">پس از تأیید و ارسال پست، نتیجه در این مرحله نمایش داده می‌شود.</p>
+            <div class="wizard-footer wizard-result-actions">
+                <button id="wizard-result-preview" class="secondary-button" type="button">گام قبلی: پیش‌نمایش</button>
+                <button id="wizard-result-start" class="primary-button" type="button">بازگشت به شروع</button>
+            </div>
+        </section>
+    </div>
+    </div>
+
+    <section class="workspace-grid">
+        <form id="prompt-plan-form" class="prompt-card" data-provider="@Model.PromptProvider" data-model="@Model.PromptModel">
+            <div id="image-prompt-ai-fields">
+            <label for="prompt">توضیح محصول و چیزی که در عکس می‌خواهی</label>
+            <textarea id="prompt" name="prompt" maxlength="2000" minlength="3" required
+                      placeholder="مثلاً: یک کیف چرمی دست‌دوز قهوه‌ای تیره با قفل برنجی؛ عکاسی تبلیغاتی لوکس برای معرفی بافت و ظرافت ساخت…"></textarea>
+            <details class="optional-settings">
+            <summary><span>گزینه‌های تکمیلی و تصاویر مرجع</span><small>اختیاری</small></summary>
+            <div class="optional-settings-body">
+            <div class="inspiration-image-field">
+                <label for="inspiration-image">عکس الهام (اختیاری)</label>
+                <input id="inspiration-image" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+                <p id="inspiration-image-note" class="settings-note">عکس همراه توضیحت به مدل پرامپت‌نویس فرستاده می‌شود تا از فرم، جنس و جزئیات قابل‌مشاهده الهام بگیرد؛ حداکثر ۴ مگابایت برای هر عکس و ۸ مگابایت مجموع عکس‌های الهام. مدل پرامپت‌نویس باید قابلیت Vision داشته باشد.</p>
+                <div id="inspiration-image-preview" class="inspiration-image-preview" hidden>
+                    <img id="inspiration-image-preview-img" alt="پیش‌نمایش عکس الهام" />
+                    <div><strong id="inspiration-image-file-name"></strong><button id="clear-inspiration-image" class="secondary-button" type="button">حذف عکس الهام</button></div>
+                </div>
+            </div>
+            <label class="full-style-toggle" for="full-style-enabled">
+                <input id="full-style-enabled" type="checkbox" />
+                <span><strong>فول استایل</strong><small>لباس، کفش، کیف، زیورآلات، آرایش و جزئیات استایل را انتخاب کن.</small></span>
+            </label>
+            <section id="full-style-editor" class="full-style-editor" hidden aria-label="انتخاب جزئیات فول استایل">
+                <p>هر گروهی را که لازم داری تیک بزن؛ برای هر گروه حداکثر یک نوع انتخاب کن، توضیحش را بنویس و در صورت نیاز عکس مرجع جداگانهٔ همان دسته را بفرست. عکس‌های دسته‌ای فقط روی همان مورد اثر می‌گذارند.</p>
+                <div id="full-style-categories" class="full-style-categories"></div>
+                <section class="full-style-scene-references" aria-labelledby="full-style-scene-title">
+                    <h4 id="full-style-scene-title">مدل انسانی و لوکیشن</h4>
+                    <p>این مرجع‌ها فقط برای صحنه و تن‌خور محصولات انتخاب‌شده استفاده می‌شوند؛ برای مدل یا لوکیشن عکس خروجی جداگانه ساخته نمی‌شود. عکس مدل انسانی جای مانکن انتخاب‌شده از کتابخانه را برای این مجموعه می‌گیرد.</p>
+                    <div class="full-style-scene-reference-grid">
+                        <fieldset class="full-style-scene-reference">
+                            <legend>لوکیشن (اختیاری)</legend>
+                            <label for="full-style-location-description">توضیح لوکیشن</label>
+                            <textarea id="full-style-location-description" rows="2" maxlength="800" placeholder="مثلاً حیاط سنگی یک عمارت با نور عصرگاهی"></textarea>
+                            <label for="full-style-location-image">عکس مرجع لوکیشن</label>
+                            <input id="full-style-location-image" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+                            <p id="full-style-location-note" class="full-style-detail-hint" data-initial-note="توضیح یا عکس اختیاری است؛ عکس فقط برای ساخت پس‌زمینه و فضای صحنه استفاده می‌شود." data-selected-note="این عکس فقط برای ثابت نگه‌داشتن لوکیشن در عکس‌های محصول استفاده می‌شود." data-invalid-note="فقط JPG، PNG یا WebP تا ۴ مگابایت قابل استفاده است.">توضیح یا عکس اختیاری است؛ عکس فقط برای ساخت پس‌زمینه و فضای صحنه استفاده می‌شود.</p>
+                            <div id="full-style-location-preview" class="full-style-reference-preview" hidden>
+                                <img id="full-style-location-preview-image" alt="پیش‌نمایش عکس مرجع لوکیشن" />
+                                <span id="full-style-location-file-name"></span>
+                                <button id="full-style-location-clear" class="secondary-button" type="button">حذف عکس</button>
+                            </div>
+                        </fieldset>
+                        <fieldset class="full-style-scene-reference">
+                            <legend>مدل انسانی (اختیاری)</legend>
+                            <label for="full-style-human-model-description">توضیح مدل انسانی</label>
+                            <textarea id="full-style-human-model-description" rows="2" maxlength="800" placeholder="مثلاً مدل بزرگسال با موهای تیره و حالت چهرهٔ طبیعی"></textarea>
+                            <label for="full-style-human-model-image">عکس مرجع مدل انسانی</label>
+                            <input id="full-style-human-model-image" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+                            <p id="full-style-human-model-note" class="full-style-detail-hint" data-initial-note="توضیح یا عکس اختیاری است؛ با عکس، همان چهره و فرم مدل در نماها حفظ می‌شود." data-selected-note="همان فرد مرجع در تصاویر حفظ می‌شود؛ لباس عکس مرجع کپی نخواهد شد." data-invalid-note="فقط JPG، PNG یا WebP تا ۴ مگابایت قابل استفاده است.">توضیح یا عکس اختیاری است؛ با عکس، همان چهره و فرم مدل در نماها حفظ می‌شود.</p>
+                            <div id="full-style-human-model-preview" class="full-style-reference-preview" hidden>
+                                <img id="full-style-human-model-preview-image" alt="پیش‌نمایش عکس مرجع مدل انسانی" />
+                                <span id="full-style-human-model-file-name"></span>
+                                <button id="full-style-human-model-clear" class="secondary-button" type="button">حذف عکس</button>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <p class="full-style-scene-limit">هر عکس حداکثر ۴ مگابایت و مجموع همهٔ عکس‌های مرجع فرم حداکثر ۸ مگابایت باشد.</p>
+                </section>
+            </section>
+            <div class="metadata-field prompt-reference-field">
+                <label for="reference-product-select">محصول قبلی برای ست‌شدن سبک (اختیاری)</label>
+                <select id="reference-product-select" aria-describedby="reference-product-note">
+                    <option value="">بدون محصول مرجع</option>
+                </select>
+                <p id="reference-product-note" class="settings-note">اگر محصولی انتخاب کنی، پرامپت‌های تصویرهای قبلی آن همراه توضیح محصول تازه برای مدل فرستاده می‌شوند تا دکور، رنگ‌بندی و سبک عکاسی هماهنگ بماند.</p>
+            </div>
+            <div class="metadata-field mannequin-picker">
+                <label for="mannequin-select">مانکن مرجع (اختیاری)</label>
+                <select id="mannequin-select">
+                    <option value="">بدون مانکن مرجع</option>
+                </select>
+                <div id="selected-mannequin-preview" class="selected-mannequin-preview" hidden>
+                    <img id="selected-mannequin-image" alt="پیش‌نمایش مانکن انتخاب‌شده" />
+                    <span id="selected-mannequin-name"></span>
+                </div>
+                <p id="mannequin-reference-note" class="settings-note">عکس مانکن انتخاب‌شده به مدل تصویر یا ویدئویی که از تصویر مرجع پشتیبانی کند فرستاده می‌شود تا همان مانکن حفظ شود.</p>
+            </div>
+            </div>
+            </details>
+            <div class="form-meta">
+                <span>هرچه دربارهٔ شکل، جنس، رنگ و ویژگی محصول می‌دانی بنویس.</span>
+                <span id="prompt-count">۰ / ۲۰۰۰</span>
+            </div>
+
+            <p class="image-cost-notice">ساخت پرامپت با مدل زبانی ممکن است هزینهٔ کمی در حساب API انتخاب‌شده داشته باشد.</p>
+            <label class="cost-confirmation" for="confirm-prompt-ai">
+                <input id="confirm-prompt-ai" type="checkbox" required />
+                هزینهٔ احتمالی درخواست ساخت پرامپت را می‌پذیرم.
+            </label>
+            </div>
+
+            <div class="controls-row">
+                <span class="form-hint">مدل نویسنده: @Model.PromptProvider · @Model.PromptModel</span>
+                <button id="plan-button" class="primary-button" type="submit">
+                    <span class="button-label">ساخت ۴ پرامپت حرفه‌ای</span>
+                    <span class="button-spinner" aria-hidden="true"></span>
+                    <span aria-hidden="true">✦</span>
+                </button>
+            </div>
+            <p id="plan-status-message" class="status-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="preview-card" aria-labelledby="preview-title">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">پیش‌نمایش</span>
+                    <h2 id="preview-title">مجموعهٔ تصویر</h2>
+                </div>
+                <span class="model-badge">@Model.ImageProvider · @Model.ImageModel</span>
+            </div>
+            <div id="preview-empty" class="preview-empty">
+                <span class="preview-icon" aria-hidden="true">✧</span>
+                <p>پس از ساخت، عکس‌های ترکیبی و مستقل اینجا دیده می‌شوند.</p>
+            </div>
+            <figure id="preview-result" class="preview-result" hidden>
+                <div id="preview-image-grid" class="image-result-grid"></div>
+                <div id="generated-image-selection-controls" class="generated-image-selection-controls" hidden>
+                    <span id="generated-image-selection-count" aria-live="polite">۰ عکس انتخاب شده</span>
+                    <small>با ادامه به گام بعد یا رفتن به پیش‌نمایش، عکس‌های بدون تیک از کتابخانه حذف می‌شوند.</small>
+                    <button id="send-selected-images-to-preview" class="primary-button" type="button" disabled>ابتدا یک عکس را تیک بزن</button>
+                </div>
+                <figcaption id="preview-caption"></figcaption>
+            </figure>
+            <form id="generated-image-folder-form" class="generated-image-folder-form" hidden>
+                <div>
+                    <h3>ذخیره در پوشهٔ محصول اصلی</h3>
+                    <p>دسته و نام محصول را تعیین کن تا چهار عکس ترکیبی و دو عکس مستقل محصول اصلی در همین پوشه باشند. عکس‌های مستقل فول‌استایل به‌طور خودکار در پوشه‌های اختصاصی ذخیره می‌شوند.</p>
+                </div>
+                <div class="metadata-row">
+                    <div class="metadata-field">
+                        <label for="generated-image-category">دسته‌بندی</label>
+                        <input id="generated-image-category" type="text" maxlength="80" list="category-folder-options" required placeholder="مثلاً اکسسوری چرمی" />
+                    </div>
+                    <div class="metadata-field">
+                        <label for="generated-image-name">نام محصول</label>
+                        <input id="generated-image-name" type="text" maxlength="120" list="product-folder-options" required placeholder="مثلاً کیف چرم قهوه‌ای" />
+                    </div>
+                </div>
+                <button id="save-generated-image-folder" class="primary-button" type="submit">ذخیره در کتابخانه</button>
+                <p id="generated-image-folder-status" class="status-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </section>
+
+    <section id="prompt-review" class="gallery-section prompt-review-section" aria-labelledby="prompt-review-title" hidden>
+        <div class="section-heading gallery-heading">
+            <div>
+                <span class="eyebrow">مرحلهٔ دوم · بازبینی</span>
+                <h2 id="prompt-review-title">پرامپت‌های ترکیبی و مستقل آمادهٔ تولید</h2>
+            </div>
+            <span class="model-badge">ویرایش‌پذیر · عکس دوم هر جفت شامل sh</span>
+        </div>
+        <p id="shared-scene" class="shared-scene"></p>
+        <p class="review-hint">چهار پرامپت اول همهٔ محصول‌ها و انتخاب‌های فول‌استایل را با هم نشان می‌دهند. بعد از آن برای محصول اصلی و هر انتخاب فول‌استایل دو پرامپت مستقل می‌بینی؛ عکس دوم هر مجموعه نشان sh دارد. همه را بررسی و در صورت نیاز ویرایش کن.</p>
+        <div id="prompt-cards" class="prompt-review-grid"></div>
+
+        <label class="existing-media-toggle" for="use-existing-image-media">
+            <input id="use-existing-image-media" type="checkbox" />
+            از تصاویر ذخیره‌شده استفاده می‌کنم؛ پرامپت‌های تأییدشده به مدل تصویر فرستاده نشوند.
+        </label>
+
+        <label class="cost-confirmation review-confirmation" for="confirm-prompts">
+            <input id="confirm-prompts" type="checkbox" />
+            همهٔ پرامپت‌ها را بررسی و برای رفتن به گام بعد تأیید می‌کنم؛ اگر ساخت تصویر فعال باشد، هزینهٔ احتمالی را می‌پذیرم.
+        </label>
+
+        <div class="review-generation-controls">
+            <div class="metadata-field">
+                <label for="resolution">اندازهٔ همهٔ تصویرها</label>
+                <select id="resolution" name="resolution">
+                    <option value="1088x1360" selected>پست اینستاگرام · ۴:۵ · ۱۰۸۸ × ۱۳۶۰</option>
+                    <option value="1088x1088">پست مربع · ۱:۱ · ۱۰۸۸ × ۱۰۸۸</option>
+                    <option value="1152x2048">ریلز و استوری · ۹:۱۶ · ۱۱۵۲ × ۲۰۴۸</option>
+                </select>
+            </div>
+            <p id="generation-cost-note" class="image-cost-notice">با تأیید پرامپت‌ها و رفتن به گام بعد، ساخت تصویرها آغاز می‌شود و ممکن است هزینه داشته باشد.</p>
+        </div>
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="library-section" aria-labelledby="library-title">
+        <div class="section-heading gallery-heading">
+            <div>
+                <span class="eyebrow">کتابخانه فایل‌ها</span>
+                <h2 id="library-title">پوشه‌های محصولات</h2>
+            </div>
+            <span class="gallery-count">دسته ← محصول ← عکس و فیلم</span>
+        </div>
+        <div class="library-workspace">
+            <form id="upload-form" class="upload-card" enctype="multipart/form-data">
+                <h3>افزودن عکس یا فیلم</h3>
+                <p>یک دسته و پوشه محصول انتخاب کن یا نام تازه بنویس؛ فایل‌ها داخل همان پوشه ذخیره می‌شوند.</p>
+                <div class="metadata-row">
+                    <div class="metadata-field">
+                        <label for="upload-category">دسته</label>
+                        <input id="upload-category" name="category" type="text" maxlength="80" list="category-folder-options" required placeholder="مثلاً اکسسوری چرمی" />
+                    </div>
+                    <div class="metadata-field">
+                        <label for="upload-product">نام محصول</label>
+                        <input id="upload-product" name="name" type="text" maxlength="120" list="product-folder-options" required placeholder="مثلاً کیف چرم قهوه‌ای" />
+                    </div>
+                </div>
+                <label for="upload-initial-prompt">توضیح اولیه محصول برای نوشتن پرامپت</label>
+                <textarea id="upload-initial-prompt" name="initialPrompt" maxlength="2000" minlength="3" required placeholder="مثلاً کیف دستی قهوه‌ای از چرم طبیعی با دوخت ظریف و یراق برنجی؛ عکس محصول در دکور مینیمال یا ویدیوی عمودی از جزئیات آن"></textarea>
+                <label for="upload-files">فایل‌ها</label>
+                <input id="upload-files" name="files" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple required />
+                <label class="cost-confirmation" for="upload-confirm-prompt-ai">
+                    <input id="upload-confirm-prompt-ai" name="confirmPromptGeneration" type="checkbox" value="true" required />
+                    <span>تأیید می‌کنم توضیح محصول برای ساخت پرامپت انگلیسی به مدل هوش مصنوعی تنظیم‌شده فرستاده شود؛ ممکن است استفاده از API هزینه داشته باشد.</span>
+                </label>
+                <button id="upload-button" class="primary-button" type="submit">ساخت پرامپت انگلیسی و ذخیره فایل‌ها</button>
+                <p id="upload-status" class="status-message" role="status" aria-live="polite"></p>
+                <div id="upload-prompt-result" class="upload-prompt-result" hidden aria-live="polite"></div>
+            </form>
+            <div class="folder-browser" aria-label="مرور پوشه‌های رسانه">
+                <div class="folder-toolbar">
+                    <button id="folder-back" class="secondary-button" type="button" disabled>در پوشهٔ اصلی هستی</button>
+                    <div id="folder-breadcrumb" class="folder-breadcrumb">همه دسته‌ها</div>
+                    <span id="folder-count" class="gallery-count"></span>
+                </div>
+                <div id="folder-list" class="folder-list" aria-live="polite">
+                    <p class="gallery-empty">در حال بارگذاری پوشه‌ها…</p>
+                </div>
+            </div>
+        </div>
+        <section id="mannequin-library" class="mannequin-library" aria-labelledby="mannequin-library-title">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">اطلاعات پایه</span>
+                    <h3 id="mannequin-library-title">کتابخانهٔ مانکن‌ها</h3>
+                </div>
+                <span id="mannequin-count" class="gallery-count"></span>
+            </div>
+            <p class="settings-note">عکس‌های مانکن اینجا نگهداری می‌شوند. هنگام انتخاب در گام اول، تصویر مرجع همراه پرامپت به مدل سازگار فرستاده می‌شود.</p>
+            <form id="mannequin-upload-form" class="mannequin-upload-form" enctype="multipart/form-data">
+                <div class="metadata-row">
+                    <div class="metadata-field">
+                        <label for="mannequin-upload-name">نام مانکن</label>
+                        <input id="mannequin-upload-name" name="name" type="text" maxlength="120" required placeholder="مثلاً مانکن زنانه شماره ۱" />
+                    </div>
+                    <div class="metadata-field">
+                        <label for="mannequin-upload-image">عکس مانکن</label>
+                        <input id="mannequin-upload-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required />
+                    </div>
+                </div>
+                <button id="mannequin-upload-button" class="primary-button" type="submit">افزودن مانکن</button>
+                <p id="mannequin-upload-status" class="status-message" role="status" aria-live="polite"></p>
+            </form>
+            <div id="mannequin-library-list" class="mannequin-library-list" aria-live="polite">
+                <p class="gallery-empty">در حال بارگذاری مانکن‌ها…</p>
+            </div>
+        </section>
+        <section class="caption-studio" aria-labelledby="caption-studio-title">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">مرحله بعد · ساخت پست</span>
+                    <h3 id="caption-studio-title">پیش‌نمایش پست اینستاگرامی</h3>
+                </div>
+            </div>
+            <p class="settings-note">می‌توانی محصول را از فهرست انتخاب کنی یا عکس‌های تیک‌خوردهٔ گام ساخت تصویر را مستقیماً به این پیش‌نمایش بفرستی. برای پست ۱ تا ۲۰ عکس انتخاب کن؛ انتخاب محصول از فهرست همچنان چهار عکس نخست آن محصول را می‌گیرد. کپشن از پرامپت عکس‌های انتخاب‌شده ساخته می‌شود و ویدئو در این مسیر پست تصویری وارد نمی‌شود.</p>
+            <form id="caption-form" class="caption-form">
+                <div class="metadata-field">
+                    <label for="caption-product-select">دسته و محصول</label>
+                    <select id="caption-product-select" required>
+                        <option value="">در حال بارگذاری محصولات…</option>
+                    </select>
+                </div>
+                <label class="cost-confirmation" for="confirm-caption-api">
+                    <input id="confirm-caption-api" type="checkbox" required />
+                    می‌دانم تولید کپشن درخواست API می‌فرستد و ممکن است هزینه داشته باشد.
+                </label>
+                <button id="caption-create-button" class="primary-button" type="submit" disabled>ابتدا محصولی را انتخاب کن</button>
+                <p id="caption-status" class="status-message" role="status" aria-live="polite"></p>
+            </form>
+            <article id="instagram-post-preview" class="instagram-post-preview" data-instagram-configured="@Model.InstagramConfigured.ToString().ToLowerInvariant()" data-instagram-provider="@Model.InstagramProvider" data-instagram-configuration-message="@Model.InstagramConfigurationMessage" hidden>
+                <header class="instagram-post-header">
+                    <span class="instagram-avatar">sh</span>
+                    <div><strong>sh.studio</strong><span id="post-product-label"></span></div>
+                    <span class="post-menu-dots" aria-hidden="true">•••</span>
+                </header>
+                <div class="instagram-carousel">
+                    <button id="post-image-previous" type="button" aria-label="عکس قبلی">‹</button>
+                    <img id="post-main-image" alt="" />
+                    <button id="post-image-next" type="button" aria-label="عکس بعدی">›</button>
+                    <span id="post-image-counter" class="post-image-counter"></span>
+                </div>
+                <div class="instagram-post-body">
+                    <div class="post-action-icons" aria-hidden="true"><span>♡</span><span>◯</span><span>⌁</span><span class="post-save-icon">♧</span></div>
+                    <p id="post-format-note" class="post-format-note"></p>
+                    <div id="post-language-captions" class="post-language-captions"></div>
+                    <div id="instagram-publish-controls" class="instagram-publish-controls" hidden>
+                        <fieldset id="instagram-publish-types" class="publish-type-options">
+                            <legend>این محتوا در کدام بخش‌های اینستاگرام منتشر شود؟</legend>
+                            <label><input type="checkbox" name="instagram-publish-type" value="post" checked /> پست فید · عکس یا کاروسل</label>
+                            <label><input type="checkbox" name="instagram-publish-type" value="story" /> استوری · یک عکس از همین مجموعه</label>
+                            <label id="instagram-reel-option"><input type="checkbox" name="instagram-publish-type" value="reel" /> ریلز · نیازمند ویدئوی ذخیره‌شدهٔ همین محصول</label>
+                            <p id="instagram-publish-types-note" class="settings-note">با انتخاب چند گزینه، هر قالب به‌صورت انتشار جداگانه در Buffer ثبت می‌شود.</p>
+                        </fieldset>
+                        <div class="metadata-field" id="instagram-reel-video-wrap" hidden>
+                            <label for="instagram-reel-video">ویدئوی ریلز</label>
+                            <select id="instagram-reel-video"></select>
+                        </div>
+                        <label class="cost-confirmation" id="instagram-reel-feed-wrap" for="instagram-reel-share-feed" hidden>
+                            <input id="instagram-reel-share-feed" type="checkbox" checked /> ریلز در فید پروفایل هم نمایش داده شود.
+                        </label>
+                        <div class="metadata-field">
+                            <label for="instagram-publish-language">زبان کپشنی که منتشر می‌شود</label>
+                            <select id="instagram-publish-language">
+                                <option value="fa">فارسی</option>
+                                <option value="en">English</option>
+                                <option value="ar">العربية</option>
+                            </select>
+                        </div>
+                        <div class="metadata-field">
+                            <label for="instagram-publish-mode">زمان انتشار (در Buffer)</label>
+                            <select id="instagram-publish-mode"><option value="now">انتشار فوری</option><option value="schedule">زمان‌بندی در تاریخ مشخص</option></select>
+                        </div>
+                        <div class="metadata-field" id="instagram-schedule-time-wrap" hidden>
+                            <label for="instagram-schedule-time">تاریخ و ساعت محلی</label>
+                            <input id="instagram-schedule-time" type="datetime-local" />
+                        </div>
+                        <label class="cost-confirmation" for="confirm-instagram-publish">
+                            <input id="confirm-instagram-publish" type="checkbox" />
+                            رسانه‌ها، قالب‌های انتخاب‌شده و زبان کپشن را بررسی کرده‌ام و انتشار را تأیید می‌کنم.
+                        </label>
+                        <button id="instagram-publish-button" class="primary-button" type="button" disabled>ابتدا پیش‌نمایش پست را بساز</button>
+                        <p id="instagram-publish-status" class="status-message" role="status" aria-live="polite"></p>
+                    </div>
+                    <p id="post-preview-note" class="post-preview-note">عکس‌ها برای فید به JPEG با قاب ۱۰۸۰×۱۳۵۰ پیکسل (۴:۵) تبدیل می‌شوند؛ هر عکس حداکثر ۸ مگابایت و کپشن نهایی با هشتگ‌ها حداکثر ۲۲۰۰ نویسه است.</p>
+                </div>
+            </article>
+        </section>
+        <datalist id="category-folder-options"></datalist>
+        <datalist id="product-folder-options"></datalist>
+    </section>
+
+    <nav id="other-tools-nav" class="other-tools-nav" aria-label="ابزارهای دیگر">
+        <span>سایر بخش‌ها:</span>
+        <a href="#other-tool-library" data-open-tool="other-tool-library">کتابخانهٔ تصاویر</a>
+        <a href="#other-tool-library" data-open-tool="other-tool-library">کتابخانهٔ مانکن‌ها</a>
+        <a href="#other-tool-video" data-open-tool="other-tool-video">آرشیو فیلم‌ها</a>
+    </nav>
+
+    <section id="other-tool-library" class="other-tool-view" hidden>
+        <div class="other-tool-toolbar">
+            <button class="secondary-button return-to-wizard" type="button">بازگشت به ویزارد</button>
+            <span class="eyebrow">کتابخانهٔ تصاویر</span>
+        </div>
+    <section class="gallery-section" aria-labelledby="gallery-title">
+        <div class="section-heading gallery-heading">
+            <div>
+                <span class="eyebrow">کتابخانهٔ رسانه</span>
+                <h2 id="gallery-title">دسته‌بندی‌ها و پوشه‌ها</h2>
+            </div>
+            <span id="gallery-count" class="gallery-count"></span>
+        </div>
+        <div class="recent-gallery-toolbar">
+            <button id="recent-gallery-back" class="secondary-button" type="button" disabled>در پوشهٔ اصلی هستی</button>
+            <div id="recent-gallery-breadcrumb" class="folder-breadcrumb" aria-live="polite">همه دسته‌ها</div>
+        </div>
+        <div id="gallery" class="folder-list recent-folder-list" aria-live="polite">
+            <p class="gallery-empty">هنوز تصویری نساخته‌ای.</p>
+        </div>
+    </section>
+    </section>
+
+    <section id="other-tool-video" class="other-tool-view" hidden>
+        <div class="other-tool-toolbar">
+            <button class="secondary-button return-to-wizard" type="button">بازگشت به ویزارد</button>
+            <span class="eyebrow">آرشیو فیلم‌ها</span>
+        </div>
+    <section id="video-studio" class="video-workspace-grid" aria-label="ساخت فیلم">
+        <form id="video-generate-form" class="prompt-card" data-provider="@Model.VideoProvider" data-model="@Model.VideoModel">
+            <div class="section-heading video-form-heading">
+                <div>
+                    <span class="eyebrow">ساخت فیلم از متن</span>
+                    <h2>توضیحت را به فیلم تبدیل کن</h2>
+                </div>
+                <span class="model-badge">@Model.VideoProvider · @Model.VideoModel</span>
+            </div>
+
+            <label class="existing-media-toggle" for="use-existing-video-media">
+                <input id="use-existing-video-media" type="checkbox" />
+                از ویدئوهای ذخیره‌شده استفاده می‌کنم؛ درخواست ساخت به مدل ارسال نشود.
+            </label>
+            <p id="existing-video-media-note" class="existing-media-note" hidden>در این مرحله هیچ درخواست ساخت ویدئو ارسال نمی‌شود و به پوشه‌های رسانه می‌روی.</p>
+            <div id="video-generation-options">
+            <div class="metadata-row">
+                <div class="metadata-field">
+                    <label for="video-name">نام پوشه محصول</label>
+                    <input id="video-name" name="name" type="text" maxlength="120" list="product-folder-options" placeholder="انتخاب پوشه قبلی یا نوشتن نام جدید" />
+                </div>
+                <div class="metadata-field">
+                    <label for="video-category">دسته‌بندی</label>
+                    <input id="video-category" name="category" type="text" maxlength="80" list="category-folder-options" value="فیلم‌های هوش مصنوعی" placeholder="انتخاب دسته یا نوشتن دسته جدید" />
+                </div>
+            </div>
+
+            <label for="video-prompt">توضیح فیلم</label>
+            <textarea id="video-prompt" name="prompt" maxlength="2000" minlength="3" required
+                      placeholder="مثلاً: نمای سینمایی از یک روباه که هنگام طلوع از میان جنگل مه‌آلود می‌گذرد؛ حرکت آرام دوربین، نور طلایی…"></textarea>
+            <div class="video-controls-row">
+                <div class="metadata-field">
+                    <label for="video-duration">مدت فیلم</label>
+                    <select id="video-duration" name="durationSeconds">
+                        <option value="5">۵ ثانیه</option>
+                        <option value="10">۱۰ ثانیه</option>
+                    </select>
+                </div>
+                <div class="metadata-field">
+                    <label for="video-resolution">کیفیت</label>
+                    <select id="video-resolution" name="resolution">
+                        @if (Model.VideoProvider == "Google")
+                        {
+                            <option value="720p" selected>۷۲۰p · پیش‌فرض</option>
+                            <option value="360p">۳۶۰p</option>
+                            <option value="1080p">۱۰۸۰p</option>
+                            <option value="4k">۴K</option>
+                        }
+                        else
+                        {
+                            <option value="720p" selected>۷۲۰p · کیفیت بهتر</option>
+                            <option value="480p">۴۸۰p · هزینه کمتر</option>
+                        }
+                    </select>
+                </div>
+                <div class="metadata-field">
+                    <label for="video-aspect-ratio">کادر</label>
+                    <select id="video-aspect-ratio" name="aspectRatio">
+                        <option value="9:16" selected>ریلز و استوری · عمودی ۹:۱۶</option>
+                        <option value="16:9">افقی ۱۶:۹</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="video-cost-notice">
+                <span id="video-cost-description"></span>
+                <span id="video-cost-estimate" class="video-cost-estimate"></span>
+            </p>
+            <label class="cost-confirmation" for="confirm-paid-video">
+                <input id="confirm-paid-video" type="checkbox" required />
+                می‌دانم ساخت این فیلم ممکن است از حساب ارائه‌دهنده هزینه کم کند.
+            </label>
+            </div>
+
+            <div class="controls-row video-submit-row">
+                <span class="form-hint">ساخت ویدئو ممکن است چند دقیقه طول بکشد.</span>
+                <button id="video-generate-button" class="primary-button" type="submit">
+                    <span class="button-label">ساخت فیلم</span>
+                    <span class="button-spinner" aria-hidden="true"></span>
+                    <span aria-hidden="true">▶</span>
+                </button>
+            </div>
+            <p id="video-status-message" class="status-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="preview-card" aria-labelledby="video-preview-title">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">پیش‌نمایش</span>
+                    <h2 id="video-preview-title">فیلم تازه</h2>
+                </div>
+                <span class="model-badge">MP4 · ۷۲۰p · ۹:۱۶</span>
+            </div>
+            <div id="video-preview-empty" class="preview-empty">
+                <span class="preview-icon" aria-hidden="true">▶</span>
+                <p>فیلم ساخته‌شده اینجا نمایش داده می‌شود.</p>
+            </div>
+            <figure id="video-preview-result" class="preview-result video-preview-result" hidden>
+                <video id="video-preview-player" controls playsinline preload="metadata"></video>
+                <figcaption id="video-preview-caption"></figcaption>
+            </figure>
+        </section>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="video-gallery-title">
+        <div class="section-heading gallery-heading">
+            <div>
+                <span class="eyebrow">کتابخانهٔ فیلم‌ها</span>
+                <h2 id="video-gallery-title">دسته‌بندی‌ها و پوشه‌های فیلم</h2>
+            </div>
+            <span id="video-gallery-count" class="gallery-count"></span>
+        </div>
+        <div class="recent-gallery-toolbar">
+            <button id="video-gallery-back" class="secondary-button" type="button" disabled>در پوشهٔ اصلی هستی</button>
+            <div id="video-gallery-breadcrumb" class="folder-breadcrumb" aria-live="polite">همه دسته‌ها</div>
+        </div>
+        <div id="video-gallery" class="folder-list recent-folder-list video-gallery-tree" aria-live="polite">
+            <p class="gallery-empty">هنوز فیلمی نساخته‌ای.</p>
+        </div>
+    </section>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/studio-wizard.js" asp-append-version="true"></script>
+    <script src="~/js/full-style.js" asp-append-version="true"></script>
+    <script src="~/js/mannequin-studio.js" asp-append-version="true"></script>
+    <script src="~/js/image-studio.js" asp-append-version="true"></script>
+    <script src="~/js/library.js" asp-append-version="true"></script>
+    <script src="~/js/instagram-post.js" asp-append-version="true"></script>
+    <script src="~/js/video-studio.js" asp-append-version="true"></script>
+}

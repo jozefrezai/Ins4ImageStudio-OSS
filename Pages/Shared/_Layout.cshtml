@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('studio-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <title>@ViewData["Title"] - استودیو رسانه</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Ins4ImageStudio.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/interface.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="studio-header" aria-label="ناوبری اصلی">
+            <div class="container header-inner">
+                <a class="studio-brand" asp-area="" asp-page="/Index"><span aria-hidden="true">✦</span><span>استودیو رسانه<small>فضای خلاقیت شما</small></span></a>
+                <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تغییر پوسته" aria-pressed="false">◐ <span>تغییر پوسته</span></button>
+                <details class="navigation-menu">
+                <summary>منو <span aria-hidden="true">☰</span></summary>
+                <div class="navigation-links">
+                    <a class="nav-link" href="/?mediaUpload=image#upload-form">ساخت تصویر</a>
+                    <a class="nav-link" href="/?mediaUpload=video#upload-form">ساخت فیلم</a>
+                    <a class="nav-link" asp-area="" asp-page="/Settings">تنظیمات من</a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="nav-link" asp-area="" asp-page="/Account/Profile">حساب کاربری (@User.Identity.Name)</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a class="nav-link" asp-area="" asp-page="/Admin/Settings">تنظیمات مدیر</a>
+                            <a class="nav-link" asp-area="" asp-page="/Admin/Users">کاربران</a>
+                            <a class="nav-link" asp-area="" asp-page="/Admin/Usage">مصرف</a>
+                        }
+                        <form method="post" asp-page="/Account/Logout" class="d-inline">@Html.AntiForgeryToken()<button class="nav-link btn btn-link" type="submit">خروج</button></form>
+                    }
+                    else
+                    {
+                        <a class="nav-link" asp-area="" asp-page="/Account/Login">ورود</a>
+                        <a class="nav-link" asp-area="" asp-page="/Account/Register">ثبت‌نام</a>
+                    }
+                </div>
+                </details>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        @RenderBody()
+    </main>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/interface.js" asp-append-version="true"></script>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <form id="csrf-token-form" class="d-none">@Html.AntiForgeryToken()</form>
+        <script>
+            (() => {
+                const originalFetch = window.fetch.bind(window);
+                window.fetch = (input, init = {}) => {
+                    const method = (init.method || (input instanceof Request ? input.method : "GET")).toUpperCase();
+                    if (["GET", "HEAD", "OPTIONS", "TRACE"].includes(method)) return originalFetch(input, init);
+                    const token = document.querySelector('#csrf-token-form input[name="__RequestVerificationToken"]')?.value;
+                    if (!token) return Promise.reject(new Error("Missing antiforgery token."));
+                    const headers = new Headers(init.headers || (input instanceof Request ? input.headers : undefined));
+                    headers.set("RequestVerificationToken", token);
+                    return originalFetch(input, { ...init, headers });
+                };
+            })();
+        </script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

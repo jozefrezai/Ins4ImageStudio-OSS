@@ -1,0 +1,27 @@
+@page
+@model Ins4ImageStudio.Pages.Account.LoginModel
+@{ ViewData["Title"] = "ورود"; }
+<div class="auth-page">
+    <section class="account-card auth-card auth-card-login">
+        <div class="auth-brand-mark" aria-hidden="true">sh</div>
+        <span class="auth-eyebrow">Ins4ImageStudio</span>
+        <h1>خوش آمدید</h1>
+        <p class="auth-intro">برای ادامه وارد حساب کاربری خود شوید.</p>
+        <form method="post" class="auth-form">
+            <div asp-validation-summary="ModelOnly" class="auth-validation-summary" role="alert"></div>
+            <label asp-for="Input.Login">نام کاربری یا ایمیل</label>
+            <input asp-for="Input.Login" autocomplete="username" placeholder="نام کاربری یا ایمیل خود را وارد کنید" />
+            <span asp-validation-for="Input.Login" class="auth-field-error"></span>
+            <label asp-for="Input.Password">رمز عبور</label>
+            <input asp-for="Input.Password" autocomplete="current-password" placeholder="رمز عبور" />
+            <span asp-validation-for="Input.Password" class="auth-field-error"></span>
+            <label class="auth-remember"><input asp-for="Input.RememberMe" /> <span>مرا به خاطر بسپار</span></label>
+            <input type="hidden" asp-for="ReturnUrl" />
+            <button class="primary-button auth-submit" type="submit">ورود به حساب</button>
+        </form>
+        <div class="auth-links">
+            <a asp-page="/Account/ForgotPassword">رمز عبور را فراموش کرده‌اید؟</a>
+            <span>حساب کاربری ندارید؟ <a asp-page="/Account/Register">ثبت‌نام کنید</a></span>
+        </div>
+    </section>
+</div>
